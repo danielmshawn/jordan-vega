@@ -1,0 +1,55 @@
+---
+/**
+ * index.astro
+ * Main entry point — assembles all sections.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav        from '../components/Nav.astro';
+import Hero       from '../components/Hero.astro';
+import Reel       from '../components/Reel.astro';
+import Gallery    from '../components/Gallery.astro';
+import Lightbox   from '../components/Lightbox.astro';
+import Credits    from '../components/Credits.astro';
+import VoiceDemo  from '../components/VoiceDemo.astro';
+import About      from '../components/About.astro';
+import Contact    from '../components/Contact.astro';
+import Footer     from '../components/Footer.astro';
+---
+
+<BaseLayout>
+  <!-- Fixed navigation -->
+  <Nav />
+
+  <!-- Page sections -->
+  <main id="main-content">
+    <Hero />
+    <Reel />
+    <Gallery />
+    <Credits />
+    <VoiceDemo />
+    <About />
+    <Contact />
+  </main>
+
+  <Footer />
+
+  <!-- Lightbox overlay — single instance shared across page -->
+  <Lightbox />
+</BaseLayout>
+
+<!-- Scroll-triggered fade-in via IntersectionObserver -->
+<script>
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+  );
+
+  document.querySelectorAll('.fade-in').forEach((el) => observer.observe(el));
+</script>

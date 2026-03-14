@@ -1,0 +1,161 @@
+---
+/**
+ * Reel.astro
+ * Showreel section with embedded YouTube placeholder video.
+ */
+---
+
+<section class="reel section section--alt" id="reel" aria-labelledby="reel-title">
+  <div class="container">
+    <div class="reel__header fade-in">
+      <p class="section-eyebrow">Showreel</p>
+      <h2 class="section-title section-title--dark" id="reel-title">
+        The Work
+      </h2>
+      <p class="reel__description">
+        A curated selection of screen, stage, and voice-over performances
+        from 2021&ndash;2024. For full clips and selects, contact representation.
+      </p>
+    </div>
+
+    <!-- Video player wrapper -->
+    <div class="reel__player-wrap fade-in fade-in-delay-2">
+      <div class="reel__player">
+        <!-- Replace src with actual YouTube embed URL when available -->
+        <iframe
+          class="reel__iframe"
+          src="https://www.youtube.com/embed/dQw4w9WgXcQ?rel=0&modestbranding=1&color=white"
+          title="Jordan Vega — Showreel 2024"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+          loading="lazy"
+          width="1280"
+          height="720"
+        ></iframe>
+      </div>
+
+      <!-- Decorative frame accent -->
+      <div class="reel__frame-accent" aria-hidden="true"></div>
+    </div>
+
+    <!-- Film credits strip beneath player -->
+    <ul class="reel__credits fade-in fade-in-delay-3" aria-label="Featured projects in reel">
+      <li>The Last Meridian</li>
+      <li>City of Tides</li>
+      <li>Hamlet — Antaeus Theatre</li>
+      <li>Apex Legends</li>
+      <li>Borrowed Light</li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  /* ---- Section ---- */
+  .reel {
+    background-color: var(--color-bg-secondary);
+  }
+
+  /* ---- Header ---- */
+  .reel__header {
+    text-align: center;
+    margin-bottom: var(--sp-16);
+  }
+
+  .reel__header .section-eyebrow {
+    justify-content: center;
+  }
+
+  .reel__header .section-eyebrow::before {
+    display: none;
+  }
+
+  .reel__header .section-eyebrow::after {
+    content: '';
+    display: block;
+    width: 2rem;
+    height: 1px;
+    background: var(--color-accent);
+    flex-shrink: 0;
+  }
+
+  .reel__description {
+    max-width: 540px;
+    margin: var(--sp-5) auto 0;
+    color: var(--color-text-secondary);
+    font-size: var(--size-md);
+    line-height: 1.7;
+  }
+
+  /* ---- Player ---- */
+  .reel__player-wrap {
+    position: relative;
+    max-width: 960px;
+    margin-inline: auto;
+  }
+
+  .reel__player {
+    position: relative;
+    padding-bottom: 56.25%; /* 16:9 aspect ratio */
+    height: 0;
+    overflow: hidden;
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border-dark);
+  }
+
+  .reel__iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  /* Offset decorative frame */
+  .reel__frame-accent {
+    position: absolute;
+    bottom: -12px;
+    right: -12px;
+    width: 100%;
+    height: 100%;
+    border: 1px solid var(--color-border-accent);
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  /* ---- Credits strip ---- */
+  .reel__credits {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0;
+    margin-top: var(--sp-12);
+    padding-top: var(--sp-8);
+    border-top: 1px solid var(--color-border-dark);
+  }
+
+  .reel__credits li {
+    font-family: var(--font-body);
+    font-size: var(--size-xs);
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    padding: var(--sp-1) var(--sp-6);
+    position: relative;
+    transition: color var(--transition-fast);
+  }
+
+  .reel__credits li + li::before {
+    content: '/';
+    position: absolute;
+    left: 0;
+    color: var(--color-border-dark);
+  }
+
+  @media (max-width: 640px) {
+    .reel__frame-accent {
+      display: none;
+    }
+  }
+</style>

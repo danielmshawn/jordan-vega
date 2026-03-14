@@ -1,0 +1,221 @@
+---
+/**
+ * About.astro
+ * Split-layout bio section with portrait and personal copy.
+ */
+---
+
+<section class="about section section--light" id="about" aria-labelledby="about-title">
+  <div class="container">
+    <div class="about__grid">
+
+      <!-- Portrait column -->
+      <div class="about__photo-col fade-in">
+        <div class="about__photo-frame">
+          <img
+            class="about__photo"
+            src="https://placehold.co/600x750/1c1a16/c8973e?text=Jordan+Vega&font=playfair-display"
+            alt="Portrait of Jordan Vega"
+            width="600"
+            height="750"
+            loading="lazy"
+          />
+          <!-- Decorative offset frame -->
+          <div class="about__photo-accent" aria-hidden="true"></div>
+        </div>
+
+        <!-- Training badges -->
+        <ul class="about__badges" aria-label="Training and skills">
+          <li class="about__badge">A.C.T. Conservatory</li>
+          <li class="about__badge">Meisner Technique</li>
+          <li class="about__badge">Stage Combat</li>
+          <li class="about__badge">Martial Arts</li>
+        </ul>
+      </div>
+
+      <!-- Text column -->
+      <div class="about__text-col">
+        <div class="fade-in">
+          <p class="section-eyebrow section-eyebrow--dark">About</p>
+          <h2 class="section-title section-title--light" id="about-title">
+            Craft. Range. <em>Presence.</em>
+          </h2>
+        </div>
+
+        <div class="about__bio fade-in fade-in-delay-2">
+          <p>
+            Jordan Vega is a Los Angeles-based actor whose work spans film, television,
+            theater, and voice-over. Born and raised in Albuquerque, New Mexico, he moved
+            to Los Angeles after completing the full-time Conservatory Program at the
+            American Conservatory Theater in San Francisco — where he trained in classical
+            technique, Meisner work, movement, and voice.
+          </p>
+          <p>
+            His screen career began with a string of independent festival films, most notably
+            his lead performance in <em>The Last Meridian</em>, which earned him a nomination
+            for Best Actor at the LA Film Critics Circle Awards. That work opened the door
+            to television, including a recurring role on Showtime's <em>City of Tides</em> and
+            the lead in HBO Max's pilot <em>The Meridian Protocol</em>. Jordan brings a
+            naturalistic, deeply-inhabited quality to every role — a stillness that reads
+            powerfully on camera and a physical gravity that commands the stage.
+          </p>
+          <p>
+            Beyond screen and stage, Jordan maintains an active voice-over practice.
+            His warm baritone has been heard in national campaigns for Honda, Apple, and
+            Patagonia, and his character work spans AAA video games to animated series.
+            Outside of acting, he is a trained martial artist, an avid rock climber, and
+            speaks conversational Spanish and Mandarin. He is represented by Meridian
+            Artists Agency for theatrical and television work, and by Pacific Voice Talent
+            for commercial and voice-over.
+          </p>
+        </div>
+
+        <!-- Special skills -->
+        <div class="about__skills fade-in fade-in-delay-3">
+          <h3 class="about__skills-label">Special Skills</h3>
+          <p class="about__skills-list">
+            Brazilian Jiu-Jitsu · Rock Climbing · Stage Combat (SAFD Certified) ·
+            Motorcycle Riding · Conversational Spanish & Mandarin · Improvisation
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+  /* ---- Grid ---- */
+  .about__grid {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: var(--sp-20);
+    align-items: start;
+  }
+
+  /* ---- Photo column ---- */
+  .about__photo-col {
+    position: sticky;
+    top: calc(var(--nav-height) + var(--sp-8));
+  }
+
+  .about__photo-frame {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+  }
+
+  .about__photo {
+    width: 100%;
+    height: auto;
+    display: block;
+    position: relative;
+    z-index: 1;
+    box-shadow: var(--shadow-lg);
+  }
+
+  /* Decorative offset border */
+  .about__photo-accent {
+    position: absolute;
+    bottom: -14px;
+    right: -14px;
+    width: 100%;
+    height: 100%;
+    border: 1px solid var(--color-accent);
+    z-index: 0;
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  /* Training badges */
+  .about__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+    margin-top: var(--sp-8);
+  }
+
+  .about__badge {
+    font-size: var(--size-xs);
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-text-dark-sec);
+    border: 1px solid var(--color-border-light);
+    padding: var(--sp-2) var(--sp-4);
+    background: var(--color-bg-light-alt);
+  }
+
+  /* ---- Text column ---- */
+  .about__text-col {
+    padding-top: var(--sp-3);
+  }
+
+  /* Eyebrow color override for light section */
+  .section-eyebrow--dark {
+    color: var(--color-text-dark-sec);
+  }
+
+  .section-eyebrow--dark::before {
+    background: var(--color-accent);
+  }
+
+  .section-title--light em {
+    color: var(--color-accent);
+  }
+
+  /* ---- Bio copy ---- */
+  .about__bio {
+    margin-top: var(--sp-8);
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-5);
+  }
+
+  .about__bio p {
+    font-size: var(--size-md);
+    color: var(--color-text-dark-sec);
+    line-height: 1.75;
+  }
+
+  .about__bio em {
+    font-style: italic;
+    color: var(--color-text-dark);
+  }
+
+  /* ---- Skills ---- */
+  .about__skills {
+    margin-top: var(--sp-10);
+    padding-top: var(--sp-8);
+    border-top: 1px solid var(--color-border-light);
+  }
+
+  .about__skills-label {
+    font-family: var(--font-body);
+    font-size: var(--size-xs);
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    margin-bottom: var(--sp-3);
+  }
+
+  .about__skills-list {
+    font-size: var(--size-sm);
+    color: var(--color-text-dark-sec);
+    line-height: 1.8;
+  }
+
+  /* ---- Responsive ---- */
+  @media (max-width: 900px) {
+    .about__grid {
+      grid-template-columns: 1fr;
+      gap: var(--sp-12);
+    }
+
+    .about__photo-col {
+      position: static;
+      max-width: 400px;
+    }
+  }
+</style>

@@ -1,0 +1,250 @@
+---
+/**
+ * Hero.astro
+ * Full-viewport cinematic hero with Ken Burns animation and display typography.
+ */
+---
+
+<section class="hero" id="hero" aria-label="Hero">
+  <!-- Background image with Ken Burns effect -->
+  <div class="hero__bg-wrap" aria-hidden="true">
+    <img
+      class="hero__bg"
+      src="https://placehold.co/1920x1080/1a1814/c8973e?text=&font=playfair-display"
+      alt=""
+      width="1920"
+      height="1080"
+      fetchpriority="high"
+    />
+    <!-- Dark gradient overlay -->
+    <div class="hero__overlay"></div>
+  </div>
+
+  <!-- Content -->
+  <div class="hero__content container">
+    <div class="hero__inner">
+      <p class="hero__eyebrow" aria-hidden="true">
+        <span class="hero__eyebrow-line"></span>
+        Los Angeles
+      </p>
+
+      <h1 class="hero__name">
+        <span class="hero__name-first">Jordan</span>
+        <span class="hero__name-last"><em>Vega</em></span>
+      </h1>
+
+      <p class="hero__tagline">Actor &nbsp;·&nbsp; Voice Artist &nbsp;·&nbsp; Storyteller</p>
+
+      <div class="hero__actions">
+        <a href="#reel" class="btn btn--primary hero__cta" aria-label="Watch Jordan Vega's showreel">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
+            <path d="M2 1.5L12 7L2 12.5V1.5Z"/>
+          </svg>
+          Watch My Reel
+        </a>
+        <a href="#credits" class="btn btn--outline hero__cta-sec">
+          View Credits
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="hero__scroll" aria-hidden="true">
+    <span class="hero__scroll-text">Scroll</span>
+    <span class="hero__scroll-line"></span>
+  </div>
+</section>
+
+<style>
+  /* ---- Hero shell ---- */
+  .hero {
+    position: relative;
+    width: 100%;
+    height: 100dvh;
+    min-height: 600px;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    background: var(--color-bg-primary);
+  }
+
+  /* ---- Background & Ken Burns ---- */
+  .hero__bg-wrap {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+
+  .hero__bg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    transform-origin: center center;
+    animation: kenBurns 18s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+
+  @keyframes kenBurns {
+    0%   { transform: scale(1.0) translate(0%, 0%); }
+    33%  { transform: scale(1.07) translate(-1.5%, 0.5%); }
+    66%  { transform: scale(1.04) translate(1%, -0.8%); }
+    100% { transform: scale(1.09) translate(-0.5%, 1%); }
+  }
+
+  .hero__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(12, 11, 9, 0.92) 0%,
+      rgba(12, 11, 9, 0.55) 40%,
+      rgba(12, 11, 9, 0.25) 70%,
+      rgba(12, 11, 9, 0.4) 100%
+    );
+  }
+
+  /* ---- Content ---- */
+  .hero__content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding-bottom: clamp(4rem, 8vh, 7rem);
+  }
+
+  .hero__inner {
+    max-width: 900px;
+  }
+
+  /* ---- Eyebrow ---- */
+  .hero__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-4);
+    font-family: var(--font-body);
+    font-size: var(--size-xs);
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    margin-bottom: var(--sp-6);
+    animation: fadeUp 1s ease 0.3s both;
+  }
+
+  .hero__eyebrow-line {
+    display: block;
+    width: 2.5rem;
+    height: 1px;
+    background: currentColor;
+    flex-shrink: 0;
+  }
+
+  /* ---- Name ---- */
+  .hero__name {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: var(--size-hero);
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    color: var(--color-text-primary);
+    display: flex;
+    flex-direction: column;
+    margin-bottom: var(--sp-8);
+  }
+
+  .hero__name-first {
+    animation: fadeUp 1s ease 0.5s both;
+  }
+
+  .hero__name-last {
+    animation: fadeUp 1s ease 0.65s both;
+    padding-left: 0.15em; /* optical indent */
+  }
+
+  .hero__name em {
+    font-style: italic;
+    color: var(--color-accent);
+  }
+
+  /* ---- Tagline ---- */
+  .hero__tagline {
+    font-family: var(--font-body);
+    font-size: clamp(var(--size-sm), 1.5vw, var(--size-md));
+    font-weight: 300;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+    margin-bottom: var(--sp-12);
+    animation: fadeUp 1s ease 0.85s both;
+  }
+
+  /* ---- Actions ---- */
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-4);
+    animation: fadeUp 1s ease 1.05s both;
+  }
+
+  /* ---- Scroll indicator ---- */
+  .hero__scroll {
+    position: absolute;
+    bottom: var(--sp-8);
+    right: clamp(1.25rem, 5vw, 4rem);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sp-3);
+    animation: fadeIn 1.5s ease 1.5s both;
+  }
+
+  .hero__scroll-text {
+    font-size: 0.65rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    writing-mode: vertical-rl;
+  }
+
+  .hero__scroll-line {
+    display: block;
+    width: 1px;
+    height: 3rem;
+    background: linear-gradient(to bottom, var(--color-text-muted), transparent);
+    animation: scrollPulse 2s ease-in-out 2s infinite;
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; transform: scaleY(1); }
+    50%       { opacity: 1;   transform: scaleY(0.7); }
+  }
+
+  /* ---- Entrance animations ---- */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  /* ---- Responsive ---- */
+  @media (max-width: 768px) {
+    .hero__name {
+      letter-spacing: -0.015em;
+    }
+
+    .hero__actions {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .hero__scroll {
+      display: none;
+    }
+  }
+</style>

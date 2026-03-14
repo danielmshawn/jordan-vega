@@ -1,0 +1,433 @@
+---
+/**
+ * VoiceDemo.astro
+ * Custom HTML5 audio players with fully styled controls.
+ */
+
+const demos = [
+  {
+    id:       'demo-commercial',
+    title:    'Commercial Demo',
+    subtitle: 'National campaigns — automotive, tech, lifestyle',
+    src:      '/audio/demo-commercial.wav',
+    duration: '1:12',
+  },
+  {
+    id:       'demo-animation',
+    title:    'Animation & Character',
+    subtitle: 'Villain, hero, comic relief — full range',
+    src:      '/audio/demo-animation.wav',
+    duration: '0:58',
+  },
+  {
+    id:       'demo-narration',
+    title:    'Narration & Documentary',
+    subtitle: 'Warm baritone — nature, science, history',
+    src:      '/audio/demo-narration.wav',
+    duration: '1:24',
+  },
+];
+---
+
+<section class="voice section section--dark" id="voice" aria-labelledby="voice-title">
+  <div class="container">
+
+    <!-- Header -->
+    <div class="voice__header fade-in">
+      <p class="section-eyebrow">Voice-Over</p>
+      <h2 class="section-title section-title--dark" id="voice-title">
+        Demo <em>Reels</em>
+      </h2>
+      <p class="voice__description">
+        Produced by Pacific Voice Talent, Los Angeles. Custom demos available upon request.
+      </p>
+    </div>
+
+    <!-- Players -->
+    <div class="voice__players">
+      {demos.map((demo, i) => (
+        <div
+          class={`voice-player fade-in fade-in-delay-${i + 1}`}
+          data-src={demo.src}
+          id={demo.id}
+          role="region"
+          aria-label={`Audio player: ${demo.title}`}
+        >
+          <!-- Player number -->
+          <span class="voice-player__num" aria-hidden="true">0{i + 1}</span>
+
+          <!-- Info -->
+          <div class="voice-player__info">
+            <h3 class="voice-player__title">{demo.title}</h3>
+            <p class="voice-player__subtitle">{demo.subtitle}</p>
+          </div>
+
+          <!-- Controls -->
+          <div class="voice-player__controls">
+            <!-- Play/Pause -->
+            <button
+              class="voice-player__play"
+              aria-label={`Play ${demo.title}`}
+              data-player-id={demo.id}
+            >
+              <!-- Play icon -->
+              <svg class="icon-play" width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
+                <path d="M4 2.5L14.5 9L4 15.5V2.5Z"/>
+              </svg>
+              <!-- Pause icon -->
+              <svg class="icon-pause" width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true" style="display:none">
+                <rect x="4" y="2.5" width="3.5" height="13" rx="1"/>
+                <rect x="10.5" y="2.5" width="3.5" height="13" rx="1"/>
+              </svg>
+            </button>
+
+            <!-- Waveform / progress track -->
+            <div class="voice-player__track-wrap">
+              <div class="voice-player__track" role="presentation">
+                <div class="voice-player__track-bg"></div>
+                <div class="voice-player__progress" style="width: 0%"></div>
+                <input
+                  type="range"
+                  class="voice-player__scrubber"
+                  min="0"
+                  max="100"
+                  value="0"
+                  step="0.1"
+                  aria-label={`Seek in ${demo.title}`}
+                />
+              </div>
+            </div>
+
+            <!-- Time display -->
+            <div class="voice-player__time" aria-live="off">
+              <span class="voice-player__current">0:00</span>
+              <span class="voice-player__sep" aria-hidden="true">/</span>
+              <span class="voice-player__duration">{demo.duration}</span>
+            </div>
+          </div>
+
+          <!-- Hidden audio element -->
+          <audio
+            class="voice-player__audio"
+            src={demo.src}
+            preload="none"
+            aria-hidden="true"
+          ></audio>
+        </div>
+      ))}
+    </div>
+
+  </div>
+</section>
+
+<style>
+  /* ---- Header ---- */
+  .voice__header {
+    margin-bottom: var(--sp-12);
+  }
+
+  .voice__description {
+    margin-top: var(--sp-4);
+    color: var(--color-text-secondary);
+    font-size: var(--size-md);
+    max-width: 500px;
+  }
+
+  /* ---- Players list ---- */
+  .voice__players {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border-top: 1px solid var(--color-border-dark);
+  }
+
+  /* ---- Single player ---- */
+  .voice-player {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr auto;
+    grid-template-rows: auto auto;
+    align-items: center;
+    gap: 0 var(--sp-8);
+    padding: var(--sp-8) 0;
+    border-bottom: 1px solid var(--color-border-dark);
+    transition: background var(--transition-fast);
+    position: relative;
+  }
+
+  .voice-player::before {
+    content: '';
+    position: absolute;
+    left: -2rem;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--color-accent);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform var(--transition-smooth);
+  }
+
+  .voice-player.playing::before {
+    transform: scaleY(1);
+  }
+
+  /* Player number */
+  .voice-player__num {
+    font-family: var(--font-display);
+    font-size: var(--size-xl);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--color-accent);
+    opacity: 0.5;
+    line-height: 1;
+    grid-column: 1;
+    grid-row: 1 / 3;
+    align-self: center;
+    transition: opacity var(--transition-fast);
+  }
+
+  .voice-player.playing .voice-player__num {
+    opacity: 1;
+  }
+
+  /* Info */
+  .voice-player__info {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .voice-player__title {
+    font-family: var(--font-display);
+    font-size: var(--size-lg);
+    font-weight: 400;
+    color: var(--color-text-primary);
+    line-height: 1.2;
+  }
+
+  .voice-player__subtitle {
+    font-size: var(--size-xs);
+    color: var(--color-text-muted);
+    letter-spacing: 0.06em;
+    margin-top: var(--sp-1);
+  }
+
+  /* Controls row */
+  .voice-player__controls {
+    grid-column: 2 / 4;
+    grid-row: 2;
+    display: flex;
+    align-items: center;
+    gap: var(--sp-5);
+    margin-top: var(--sp-4);
+  }
+
+  /* Play/pause button */
+  .voice-player__play {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-primary);
+    transition: all var(--transition-fast);
+    flex-shrink: 0;
+  }
+
+  .voice-player__play:hover {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-bg-primary);
+    transform: scale(1.05);
+  }
+
+  .voice-player.playing .voice-player__play {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-bg-primary);
+  }
+
+  /* Progress track */
+  .voice-player__track-wrap {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .voice-player__track {
+    position: relative;
+    height: 3px;
+    cursor: pointer;
+  }
+
+  .voice-player__track-bg {
+    position: absolute;
+    inset: 0;
+    background: var(--color-border-dark);
+    border-radius: 2px;
+  }
+
+  .voice-player__progress {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    background: var(--color-accent);
+    border-radius: 2px;
+    pointer-events: none;
+    transition: width 0.1s linear;
+  }
+
+  /* Invisible range input over track */
+  .voice-player__scrubber {
+    position: absolute;
+    inset: -8px 0;
+    width: 100%;
+    height: calc(100% + 16px);
+    opacity: 0;
+    cursor: pointer;
+    margin: 0;
+  }
+
+  /* Time display */
+  .voice-player__time {
+    font-size: var(--size-xs);
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text-muted);
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .voice-player__sep {
+    margin-inline: var(--sp-1);
+  }
+
+  /* ---- Responsive ---- */
+  @media (max-width: 768px) {
+    .voice-player {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto auto auto;
+      gap: var(--sp-4) 0;
+    }
+
+    .voice-player__num {
+      display: none;
+    }
+
+    .voice-player__info {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .voice-player__controls {
+      grid-column: 1;
+      grid-row: 2;
+    }
+
+    .voice-player::before {
+      left: -1.25rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .voice-player__subtitle {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  // ── Custom Audio Player Controller ────────────────────────────────────────
+  let activeAudio: HTMLAudioElement | null = null;
+  let activePlayer: Element | null = null;
+
+  function formatTime(seconds: number): string {
+    if (!isFinite(seconds) || isNaN(seconds)) return '0:00';
+    const m = Math.floor(seconds / 60);
+    const s = Math.floor(seconds % 60).toString().padStart(2, '0');
+    return `${m}:${s}`;
+  }
+
+  function resetPlayer(player: Element) {
+    player.classList.remove('playing');
+    const btn = player.querySelector<HTMLButtonElement>('.voice-player__play')!;
+    btn.querySelector<SVGElement>('.icon-play')!.style.display = '';
+    btn.querySelector<SVGElement>('.icon-pause')!.style.display = 'none';
+    btn.setAttribute('aria-label', `Play ${player.querySelector('.voice-player__title')!.textContent}`);
+  }
+
+  document.querySelectorAll<HTMLElement>('.voice-player').forEach((player) => {
+    const audio    = player.querySelector<HTMLAudioElement>('.voice-player__audio')!;
+    const playBtn  = player.querySelector<HTMLButtonElement>('.voice-player__play')!;
+    const progress = player.querySelector<HTMLDivElement>('.voice-player__progress')!;
+    const scrubber = player.querySelector<HTMLInputElement>('.voice-player__scrubber')!;
+    const current  = player.querySelector<HTMLSpanElement>('.voice-player__current')!;
+    const title    = player.querySelector<HTMLElement>('.voice-player__title')!.textContent ?? 'demo';
+
+    // Play / Pause toggle
+    playBtn.addEventListener('click', () => {
+      if (!audio.paused) {
+        // Pause this player
+        audio.pause();
+        resetPlayer(player);
+        activeAudio = null;
+        activePlayer = null;
+        return;
+      }
+
+      // Pause any other active player
+      if (activeAudio && activeAudio !== audio) {
+        activeAudio.pause();
+        if (activePlayer) resetPlayer(activePlayer);
+      }
+
+      audio.play().catch(() => {
+        // Autoplay or source error — show fallback state
+        current.textContent = 'N/A';
+      });
+
+      player.classList.add('playing');
+      playBtn.querySelector<SVGElement>('.icon-play')!.style.display = 'none';
+      playBtn.querySelector<SVGElement>('.icon-pause')!.style.display = '';
+      playBtn.setAttribute('aria-label', `Pause ${title}`);
+
+      activeAudio = audio;
+      activePlayer = player;
+    });
+
+    // Update progress bar and time display
+    audio.addEventListener('timeupdate', () => {
+      if (!audio.duration) return;
+      const pct = (audio.currentTime / audio.duration) * 100;
+      progress.style.width = `${pct}%`;
+      scrubber.value = pct.toString();
+      current.textContent = formatTime(audio.currentTime);
+    });
+
+    // Load duration when metadata available
+    audio.addEventListener('loadedmetadata', () => {
+      const durEl = player.querySelector<HTMLSpanElement>('.voice-player__duration')!;
+      durEl.textContent = formatTime(audio.duration);
+    });
+
+    // Scrub
+    scrubber.addEventListener('input', () => {
+      if (!audio.duration) return;
+      const pct = parseFloat(scrubber.value);
+      audio.currentTime = (pct / 100) * audio.duration;
+      progress.style.width = `${pct}%`;
+    });
+
+    // Reset on end
+    audio.addEventListener('ended', () => {
+      resetPlayer(player);
+      progress.style.width = '0%';
+      scrubber.value = '0';
+      current.textContent = '0:00';
+      activeAudio = null;
+      activePlayer = null;
+    });
+  });
+</script>

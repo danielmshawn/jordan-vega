@@ -1,0 +1,251 @@
+---
+/**
+ * Credits.astro
+ * Resume section organized by category with clean table layout.
+ */
+
+const credits = {
+  film: [
+    { title: 'The Last Meridian', role: 'Marcus Cole (Lead)', studio: 'Helioscope Films / Dir. Alejandra Reyes', year: '2024' },
+    { title: 'Borrowed Light',    role: 'Det. Ruiz (Supporting)', studio: 'Aperture Pictures / Dir. Kwame Osei', year: '2023' },
+    { title: 'Nightshade',        role: 'Felix (Lead)',           studio: 'Lionsgate / Dir. Sonia Chen',         year: '2022' },
+    { title: 'Parallel Lines',    role: 'Victor (Supporting)',    studio: 'Netflix Original / Dir. James Torrence', year: '2021' },
+  ],
+  television: [
+    { title: 'City of Tides',              role: 'Officer Torres (Recurring)', studio: 'Showtime — Seasons 2–3',                   year: '2023–24' },
+    { title: 'The Meridian Protocol',      role: 'Agent Navarro (Series Regular)', studio: 'HBO Max — Pilot',                      year: '2023' },
+    { title: 'Broken Orbit',               role: 'Dr. Hiro (Guest Star)',     studio: 'CBS — Season 4, Ep. 12',                   year: '2022' },
+    { title: 'Forensic Files: Cold Cases', role: 'Segment Narrator',          studio: 'Discovery+',                                year: '2021' },
+  ],
+  theater: [
+    { title: 'The Weight of Small Things', role: 'Thomas (Lead)',              studio: 'Geffen Playhouse, Los Angeles',            year: '2024' },
+    { title: 'Hamlet',                     role: 'Hamlet',                     studio: 'Antaeus Theatre Company, Glendale',        year: '2023' },
+    { title: 'Sweat',                      role: 'Brucie',                     studio: 'South Coast Repertory, Costa Mesa',        year: '2022' },
+    { title: 'A View from the Bridge',     role: 'Rodolpho',                   studio: 'East West Players, Los Angeles',           year: '2021' },
+  ],
+  voiceOver: [
+    { title: 'Apex Legends',               role: 'Multiple Characters',        studio: 'Electronic Arts / Respawn Entertainment',  year: '2024' },
+    { title: 'Honda Civic — National',     role: 'Lead Voice',                 studio: 'TBWA\\Chiat\\Day',                         year: '2023' },
+    { title: 'Planet Earth III',           role: 'Segment Narrator',           studio: 'BBC / Discovery',                          year: '2022' },
+  ],
+};
+
+const categories = [
+  { key: 'film',       label: 'Film',         icon: '01' },
+  { key: 'television', label: 'Television',   icon: '02' },
+  { key: 'theater',    label: 'Theater',      icon: '03' },
+  { key: 'voiceOver',  label: 'Voice-Over',   icon: '04' },
+] as const;
+---
+
+<section class="credits section section--light" id="credits" aria-labelledby="credits-title">
+  <div class="container">
+
+    <!-- Header -->
+    <div class="credits__header fade-in">
+      <p class="section-eyebrow section-eyebrow--dark">Credits</p>
+      <div class="credits__title-row">
+        <h2 class="section-title section-title--light" id="credits-title">
+          Selected <em>Work</em>
+        </h2>
+        <a href="#" class="btn btn--outline-dark credits__download" aria-label="Download Jordan Vega's full resume PDF">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M7 1V9M7 9L4 6M7 9L10 6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M1.5 11.5H12.5" stroke-linecap="round"/>
+          </svg>
+          Download Full Resume
+        </a>
+      </div>
+    </div>
+
+    <!-- Categories -->
+    {categories.map(({ key, label, icon }) => (
+      <div class="credits__category fade-in">
+        <header class="credits__cat-header">
+          <span class="credits__cat-number" aria-hidden="true">{icon}</span>
+          <h3 class="credits__cat-title">{label}</h3>
+        </header>
+
+        <table class="credits__table" aria-label={`${label} credits`}>
+          <thead class="sr-only">
+            <tr>
+              <th scope="col">Year</th>
+              <th scope="col">Title</th>
+              <th scope="col">Role</th>
+              <th scope="col">Production</th>
+            </tr>
+          </thead>
+          <tbody>
+            {credits[key].map((credit) => (
+              <tr class="credits__row">
+                <td class="credits__year">{credit.year}</td>
+                <td class="credits__title-cell">{credit.title}</td>
+                <td class="credits__role">{credit.role}</td>
+                <td class="credits__studio">{credit.studio}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    ))}
+
+  </div>
+</section>
+
+<style>
+  /* ---- Override eyebrow for light section ---- */
+  .section-eyebrow--dark {
+    color: var(--color-text-dark-sec);
+  }
+
+  .section-eyebrow--dark::before {
+    background: var(--color-accent);
+  }
+
+  /* ---- Header ---- */
+  .credits__header {
+    margin-bottom: var(--sp-16);
+  }
+
+  .credits__title-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--sp-6);
+    flex-wrap: wrap;
+  }
+
+  .credits__title-row .section-title em {
+    color: var(--color-accent);
+  }
+
+  .credits__download {
+    flex-shrink: 0;
+    padding-bottom: 0.5rem; /* align with title baseline */
+  }
+
+  /* ---- Category block ---- */
+  .credits__category {
+    margin-bottom: var(--sp-16);
+  }
+
+  .credits__category:last-child {
+    margin-bottom: 0;
+  }
+
+  .credits__cat-header {
+    display: flex;
+    align-items: baseline;
+    gap: var(--sp-5);
+    margin-bottom: var(--sp-6);
+    padding-bottom: var(--sp-4);
+    border-bottom: 1px solid var(--color-border-light);
+  }
+
+  .credits__cat-number {
+    font-family: var(--font-display);
+    font-size: var(--size-xs);
+    font-style: italic;
+    color: var(--color-accent);
+    letter-spacing: 0.05em;
+    flex-shrink: 0;
+  }
+
+  .credits__cat-title {
+    font-family: var(--font-display);
+    font-size: var(--size-xl);
+    font-weight: 400;
+    font-style: italic;
+    color: var(--color-text-dark);
+  }
+
+  /* ---- Table ---- */
+  .credits__table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .credits__row {
+    border-bottom: 1px solid var(--color-border-light);
+    transition: background var(--transition-fast);
+  }
+
+  .credits__row:hover {
+    background: rgba(200, 151, 62, 0.04);
+  }
+
+  .credits__row td {
+    padding: var(--sp-5) var(--sp-4);
+    vertical-align: middle;
+    font-size: var(--size-sm);
+    line-height: 1.5;
+  }
+
+  .credits__year {
+    width: 90px;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text-dark-sec);
+    font-size: var(--size-xs);
+    letter-spacing: 0.06em;
+    padding-left: 0 !important;
+    white-space: nowrap;
+  }
+
+  .credits__title-cell {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--color-text-dark);
+    min-width: 180px;
+  }
+
+  .credits__role {
+    color: var(--color-text-dark-sec);
+    font-style: italic;
+    font-size: var(--size-sm);
+  }
+
+  .credits__studio {
+    color: var(--color-text-dark-sec);
+    font-size: var(--size-xs);
+    text-align: right;
+    padding-right: 0 !important;
+  }
+
+  /* ---- Responsive ---- */
+  @media (max-width: 768px) {
+    .credits__table,
+    .credits__table tbody,
+    .credits__table tr,
+    .credits__table td {
+      display: block;
+    }
+
+    .credits__row {
+      padding: var(--sp-5) 0;
+    }
+
+    .credits__row td {
+      padding: var(--sp-1) 0;
+    }
+
+    .credits__year {
+      font-size: var(--size-xs);
+      color: var(--color-accent);
+    }
+
+    .credits__studio {
+      text-align: left;
+    }
+
+    .credits__download {
+      display: none;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .credits__role {
+      display: none;
+    }
+  }
+</style>
